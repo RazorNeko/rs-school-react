@@ -118,3 +118,19 @@
 - **Decision & justification:** Wrap only the test trigger button (small concrete example) — student: "I don't fully understand yet, so start with one concrete example." Fallback shows an error message + reset button; boundary logs via `componentDidCatch` (`console.error`).
 - **Concepts explained:** boundary catches render errors (not event handlers); one boundary protects its children subtree; TS does not prevent runtime render throws.
 - **TODO:** Implement class `ErrorBoundary`, a render-throwing test button, fallback+reset, and a test.
+
+## 2026-12-14 — F7 implemented: ErrorBoundary + trigger + tests
+
+- **Did:** Implemented class `ErrorBoundary` (fallback + reset + `componentDidCatch` logging), added `ErrorTriggerButton` that throws during render, wrapped the trigger in the boundary, and added unit tests for fallback/reset/non-Error throw.
+- **Options considered:** n/a (implementation of logged D5).
+- **Decision & justification:** Followed D5 — small concrete example around the trigger button.
+- **Concepts explained:** `getDerivedStateFromError` vs `componentDidCatch`; render throw (not `onClick`) so boundary catches it.
+- **TODO:** Add deployed live URL to PR description.
+
+## 2026-12-14 — Deploy
+
+- **Did:** Deployed the app to Vercel.
+- **Options considered:** Vercel vs Netlify vs GitHub Pages. Criteria: speed, no extra config (GH Pages needs `base`), Vite auto-detection.
+- **Decision & justification:** Vercel — student chose the simplest option; no `vite.config.ts` base change needed.
+- **Live URL:** https://rs-school-react-deploy.vercel.app/
+- **TODO:** Add live URL to PR description and open PR to `functional-components` (not `main`).
