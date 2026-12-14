@@ -10,10 +10,6 @@ vi.mock('./services/mockWeather', () => ({
 
 const mockFetch = vi.mocked(mockFetchWeather);
 
-beforeEach(() => {
-  window.localStorage.clear();
-});
-
 async function searchFor(
   user: ReturnType<typeof userEvent.setup>,
   city: string,
@@ -67,7 +63,7 @@ describe('App — search', () => {
   });
 });
 
-describe('App — saved locations', () => {
+describe('App — saved locations add', () => {
   beforeEach(() => {
     mockFetch.mockReset();
     window.localStorage.clear();
@@ -84,6 +80,13 @@ describe('App — saved locations', () => {
     await user.click(screen.getByRole('button', { name: 'Add to saved' }));
 
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
+  });
+});
+
+describe('App — saved locations actions', () => {
+  beforeEach(() => {
+    mockFetch.mockReset();
+    window.localStorage.clear();
   });
 
   it('refetches a saved location', async () => {
