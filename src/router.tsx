@@ -70,7 +70,7 @@ const aboutRoute = createRoute({
     <div>
       <h2>About</h2>
       <p>Built by RazorNeko for the RS School React course.</p>
-      <a href="https://rs.school" target="_blank" rel="noreferrer">
+      <a href="https://rs.school/courses/reactjs" target="_blank" rel="noreferrer">
         RS School React Course
       </a>
     </div>
