@@ -151,3 +151,11 @@
 - **Decision & justification:** Follows the logged E2E decision.
 - **Concepts explained:** `page.route` fulfillment, strict-mode locator disambiguation (`{ exact: true }` when header summary and cart total share text), isolated browser context per test.
 - **TODO:** Deploy app and add live link to PR description (if pursuing full task submission); add the owed one-line justification for local product fetch state if desired.
+
+## 2026-12-29 — Vercel SPA fallback
+
+- **Did:** Added `vercel.json` with `rewrites: [{ "source": "/(.*)", "destination": "/index.html" }]` so that direct navigation / F5 reload on `/cart` is handled by the SPA router instead of returning 404.
+- **Options considered:** SPA rewrite rule vs no config. Criteria: TanStack Router client-side routes under Vercel static hosting.
+- **Decision & justification:** Student pointed out the `/cart` F5 404 issue and asked for the rewrite config.
+- **Concepts explained:** Static host fallback to `index.html` for client-side routing.
+- **TODO:** Commit and push `vercel.json`, then deploy on Vercel and add the live URL to the PR.
