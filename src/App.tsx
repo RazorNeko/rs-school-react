@@ -1,20 +1,34 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { Link, Outlet } from '@tanstack/react-router';
+import { useProducts } from './hooks/useProducts';
+import { ProductsProvider } from './context/ProductsContext';
+import { ThemeToggle } from './components/ThemeToggle';
+import { CartSummary } from './components/CartSummary';
+
 export function App() {
+  const { products, isLoading, error } = useProducts();
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <>
+      <header>
+        <Link to="/">Mini-shop</Link> | <ThemeToggle /> | <Link to="/cart">Cart</Link>
+        {!isLoading && !error && (
+          <>
+            {' | '}
+            <CartSummary products={products} />
+          </>
+        )}
+      </header>
+      <main>
+        {isLoading ? (
+          <p>Loading...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : (
+          <ProductsProvider products={products}>
+            <Outlet />
+          </ProductsProvider>
+        )}
+      </main>
+    </>
   );
 }
